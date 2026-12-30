@@ -12,11 +12,19 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(fa
 
 // Suzuvchi tugma doim ko'rinadi. Forma ochiq turganda uni to'smaslik uchun qo'ng'iroq tugmasiga aylanadi.
 const floatCta = document.querySelector('.float-cta');
+let formVisible = false;
+
+function updateFloatCta() {
+  floatCta.classList.toggle('is-call', formVisible);
+  floatCta.href = formVisible ? 'tel:+998508854404' : '#contact';
+  floatCta.setAttribute('aria-label', formVisible ? `${t('call')}: +998 50 885 44 04` : t('order'));
+}
+
+addEventListener('langchange', updateFloatCta);
+updateFloatCta();
 new IntersectionObserver(([entry]) => {
-  const call = entry.isIntersecting;
-  floatCta.classList.toggle('is-call', call);
-  floatCta.href = call ? 'tel:+998508854404' : '#contact';
-  floatCta.setAttribute('aria-label', call ? 'Qo‘ng‘iroq qilish: +998 50 885 44 04' : 'Buyurtma berish');
+  formVisible = entry.isIntersecting;
+  updateFloatCta();
 }).observe(document.getElementById('contact'));
 
   const botToken = '7803746265:AAGK7Gz86PijJKYCTV7Yx3VXOCc0iGXh1zY';
@@ -72,7 +80,7 @@ new IntersectionObserver(([entry]) => {
     function showSent() {
       const sent = document.getElementById('sent');
       const text = document.getElementById('sentText');
-      text.innerHTML = '<strong>Buyurtmangiz yuborildi!</strong><span>Tez orada o‘zimiz qo‘ng‘iroq qilamiz.</span>';
+      text.innerHTML = `<strong>${t('sent.title')}</strong><span>${t('sent.text')}</span>`;
       sent.classList.add('is-on');
       setTimeout(() => {
         sent.classList.remove('is-on');
@@ -86,7 +94,7 @@ new IntersectionObserver(([entry]) => {
 
 
       if (phoneInput.value.replace(/\D/g, "").length !== 12) {
-        showToast("Telefon raqamini to‘liq kiriting: +998 va 9 ta raqam");
+        showToast(t('error.phone'));
         phoneInput.focus();
         return;
       }
@@ -95,7 +103,7 @@ new IntersectionObserver(([entry]) => {
       
       const button = e.target.querySelector('button[type="submit"]');
       button.disabled = true;
-      button.textContent = 'Yuborilmoqda…';
+      button.textContent = t('sending');
 
       fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
         method: 'POST',
@@ -115,16 +123,16 @@ new IntersectionObserver(([entry]) => {
           document.getElementById('telegramForm').reset();
             phoneInput.value = "+998 ";
         } else {
-          showToast("Buyurtma yuborilmadi. Qayta urinib ko‘ring yoki qo‘ng‘iroq qiling.");
+          showToast(t('error.send'));
         }
       })
       .catch(error => {
         console.error("Xatolik:", error.message);
-        showToast("Buyurtma yuborilmadi. Qayta urinib ko‘ring yoki qo‘ng‘iroq qiling.");
+        showToast(t('error.send'));
       })
       .finally(() => {
         button.disabled = false;
-        button.textContent = 'Buyurtma berish';
+        button.textContent = t('order');
       });
     });
 

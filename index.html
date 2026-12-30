@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Meta Title -->
 
-<title>Новая Я - Ozdiruvchi Kofe</title>
+<title data-i18n="title">Новая Я - Ozdiruvchi Kofe</title>
 
 <!-- Meta Description -->
  
@@ -45,10 +45,19 @@
   <meta name="theme-color" content="#FF7D1F" />
   <link rel="preload" href="fonts/vollkorn-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/redesign.css" />
+  <script>
+    // Boshqa til tanlangan bo'lsa, tarjima qo'yilguncha o'zbekcha matn ko'rinib ketmasin.
+    try {
+      if ((localStorage.getItem('lang') || 'uz') !== 'uz') {
+        document.documentElement.classList.add('i18n-wait');
+        setTimeout(() => document.documentElement.classList.remove('i18n-wait'), 2000);
+      }
+    } catch {}
+  </script>
 </head>
 
 <body>
-  <a class="skip" href="#main">Asosiy qismga o‘tish</a>
+  <a class="skip" href="#main" data-i18n="skip">Asosiy qismga o‘tish</a>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs><radialGradient id="bean-fill" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#9a5a37" /><stop offset=".5" stop-color="#5d2c18" /><stop offset="1" stop-color="#2a110a" /></radialGradient></defs>
     <symbol id="bean" viewBox="0 0 80 110">
@@ -71,21 +80,31 @@
     </div>
     <header class="header wrap">
       <a href="./" class="logo"><img src="img/logo-dark.webp" width="400" height="243" alt="Новая Я" /></a>
-      <nav class="nav" id="nav" aria-label="Asosiy menyu">
-        <a href="#about">Qahva haqida</a>
-        <a href="#review">Sharhlar</a>
-        <a href="#delivery">Yetkazib berish</a>
-        <a href="#faq">Savollar</a>
-        <a href="#contact">Aloqa</a>
+      <nav class="nav" id="nav" aria-label="Asosiy menyu" data-i18n-attr="aria-label:nav.main">
+        <a href="#about" data-i18n="nav.about">Qahva haqida</a>
+        <a href="#review" data-i18n="nav.reviews">Sharhlar</a>
+        <a href="#delivery" data-i18n="nav.delivery">Yetkazib berish</a>
+        <a href="#faq" data-i18n="nav.faq">Savollar</a>
+        <a href="#contact" data-i18n="nav.contact">Aloqa</a>
       </nav>
       <a href="tel:+998508854404" class="header__phone">+998 50 885 44 04</a>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menyu</button>
+      <label class="lang">
+        <span id="langCode" aria-hidden="true">UZ</span>
+        <select id="lang" aria-label="Til" data-i18n-attr="aria-label:lang">
+          <option value="uz" lang="uz">O‘zbekcha</option>
+          <option value="uz-Cyrl" lang="uz-Cyrl">Ўзбекча</option>
+          <option value="ru" lang="ru">Русский</option>
+          <option value="en" lang="en">English</option>
+          <option value="kk" lang="kk">Қазақша</option>
+        </select>
+      </label>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" data-i18n="nav.menu">Menyu</button>
     </header>
     <div class="hero__body wrap">
       <div class="hero__text">
-        <h1><span>Ozish uchun</span> <span>ilk qadam</span> <span><b>Новая Я</b> dan</span> <span>boshlanadi</span></h1>
-        <p>Vetnamning eng sifatli va xavfsiz <strong>ozdiruvchi qahvasi</strong> endi O‘zbekistonda</p>
-        <a href="#contact" class="btn btn--dark">Buyurtma berish</a>
+        <h1 data-i18n="hero.title"><span>Ozish uchun</span> <span>ilk qadam</span> <span><b>Новая Я</b> dan</span> <span>boshlanadi</span></h1>
+        <p data-i18n="hero.text">Vetnamning eng sifatli va xavfsiz <strong>ozdiruvchi qahvasi</strong> endi O‘zbekistonda</p>
+        <a href="#contact" class="btn btn--dark" data-i18n="order">Buyurtma berish</a>
       </div>
       <div class="hero__pack">
         <svg class="ya" viewBox="0 0 600 620" aria-hidden="true">
@@ -108,7 +127,7 @@
             </g>
           </g>
         </svg>
-        <img class="pack" src="img/pack.webp" width="583" height="859" alt="«Новая Я» qahvasining to‘q sariq qadog‘i" fetchpriority="high" />
+        <img class="pack" src="img/pack.webp" width="583" height="859" alt="«Новая Я» qahvasining to‘q sariq qadog‘i" data-i18n-attr="alt:pack.alt" fetchpriority="high" />
       </div>
     </div>
     <svg class="wave" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
@@ -118,65 +137,65 @@
   </div>
 
   <main id="main">
-    <section class="scene" id="about" aria-label="Qahva haqida" data-step="0">
+    <section class="scene" id="about" aria-label="Qahva haqida" data-i18n-attr="aria-label:nav.about" data-step="0">
       <div class="scene__stage">
         <div class="scene__bg scene__bg--1"></div>
         <div class="scene__bg scene__bg--2"></div>
         <img class="scene__pack" src="img/pack.webp" width="583" height="859" loading="lazy" alt="" />
         <article class="scene__step is-on">
-          <h2>Vetnam donidan</h2>
-          <p>Vetnamda yetishtirilgan oliy navli don. An’anaviy usulda qovurilgan, ta’mi to‘yingan.</p>
+          <h2 data-i18n="scene1.title">Vetnam donidan</h2>
+          <p data-i18n="scene1.text">Vetnamda yetishtirilgan oliy navli don. An’anaviy usulda qovurilgan, ta’mi to‘yingan.</p>
         </article>
         <article class="scene__step">
-          <h2>Ortiqcha hech narsa</h2>
-          <p>Sun’iy qo‘shimchalarsiz. Ichida qahvaning o‘z ta’mi va xushbo‘yligi.</p>
+          <h2 data-i18n="scene2.title">Ortiqcha hech narsa</h2>
+          <p data-i18n="scene2.text">Sun’iy qo‘shimchalarsiz. Ichida qahvaning o‘z ta’mi va xushbo‘yligi.</p>
         </article>
         <article class="scene__step">
-          <h2>Sertifikati bor</h2>
-          <p>Mahsulot xalqaro sifat standartlariga mos. O‘zbekiston bo‘ylab yetkazib beramiz.</p>
+          <h2 data-i18n="scene3.title">Sertifikati bor</h2>
+          <p data-i18n="scene3.text">Mahsulot xalqaro sifat standartlariga mos. O‘zbekiston bo‘ylab yetkazib beramiz.</p>
         </article>
       </div>
     </section>
 
     <section class="why wrap">
-      <h2>Nega aynan «Новая Я»?</h2>
-      <p>Vetnam qahvasi — oliy navli va betakror ta’mga ega qahva turi bo‘lib, u boshqa qahva va turli qo‘shimchalardan kuchliroqdir. Eng muhimi, bu qahva inson organizmi uchun butunlay xavfsiz va zararli moddalar saqlamaydi. Vetnam qahvasi tabiiy usulda yetishtirilgan, sifatiga alohida e’tibor qaratilgan hamda u tanaga tetiklik va quvvat bag‘ishlaydi. Yangi kunni boshlash yoki charchoqni chiqarish uchun ideal tanlov!</p>
+      <h2 data-i18n="why.title">Nega aynan «Новая Я»?</h2>
+      <p data-i18n="why.text">Vetnam qahvasi — oliy navli va betakror ta’mga ega qahva turi bo‘lib, u boshqa qahva va turli qo‘shimchalardan kuchliroqdir. Eng muhimi, bu qahva inson organizmi uchun butunlay xavfsiz va zararli moddalar saqlamaydi. Vetnam qahvasi tabiiy usulda yetishtirilgan, sifatiga alohida e’tibor qaratilgan hamda u tanaga tetiklik va quvvat bag‘ishlaydi. Yangi kunni boshlash yoki charchoqni chiqarish uchun ideal tanlov!</p>
     </section>
 
     <section class="reviews" id="review">
       <div class="wrap">
-        <h2>Mamnun mijozlarimizning fikrlari</h2>
+        <h2 data-i18n="reviews.title">Mamnun mijozlarimizning fikrlari</h2>
         <div class="reviews__list">
           <figure>
             <figcaption>
               <img src="img/review-surayyo.webp" width="104" height="104" loading="lazy" alt="" />
-              <span class="reviews__name">Surayyo Xalilova</span>
-              <span class="stars" role="img" aria-label="5 dan 4 yulduz">★★★★<span>★</span></span>
+              <span class="reviews__name" data-i18n="review1.name">Surayyo Xalilova</span>
+              <span class="stars" role="img" aria-label="5 dan 4 yulduz" data-i18n-attr="aria-label:stars4">★★★★<span>★</span></span>
             </figcaption>
-            <blockquote>«Новая Я» - Qahvasini ichib 1 oyda 12kg vazn tashladim, rahmat kottakon, yana olaman!</blockquote>
+            <blockquote data-i18n="review1.text">«Новая Я» - Qahvasini ichib 1 oyda 12kg vazn tashladim, rahmat kottakon, yana olaman!</blockquote>
           </figure>
           <figure>
             <figcaption>
               <img src="img/review-dilafruz.webp" width="104" height="104" loading="lazy" alt="" />
-              <span class="reviews__name">Dilafruz</span>
-              <span class="stars" role="img" aria-label="5 dan 4 yulduz">★★★★<span>★</span></span>
+              <span class="reviews__name" data-i18n="review2.name">Dilafruz</span>
+              <span class="stars" role="img" aria-label="5 dan 4 yulduz" data-i18n-attr="aria-label:stars4">★★★★<span>★</span></span>
             </figcaption>
-            <blockquote>Kofega gap yoq meni nafsim yomon edi abetda kamida 2 bo‘lak non yerdim, bugun birinchi kundayoq yarim tog‘ram yedim, ishtahamni blokladi zo‘r, ishilarga rivoj!</blockquote>
+            <blockquote data-i18n="review2.text">Kofega gap yoq meni nafsim yomon edi abetda kamida 2 bo‘lak non yerdim, bugun birinchi kundayoq yarim tog‘ram yedim, ishtahamni blokladi zo‘r, ishilarga rivoj!</blockquote>
           </figure>
           <figure>
             <figcaption>
               <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXHxjhLXXNHugfe925FQ00zWqa8DW0HNvG6Y7VwvtViatEhQZ3FITy4Gym96qoPWZDPn8&usqp=CAU" width="104" height="104" loading="lazy" alt="" />
-              <span class="reviews__name">Dilnoza</span>
-              <span class="stars" role="img" aria-label="5 dan 5 yulduz">★★★★★<span></span></span>
+              <span class="reviews__name" data-i18n="review3.name">Dilnoza</span>
+              <span class="stars" role="img" aria-label="5 dan 5 yulduz" data-i18n-attr="aria-label:stars5">★★★★★<span></span></span>
             </figcaption>
-            <blockquote>Bu Kofe Haqiqatdan ham Ozdirishi shiddatli tezlikda, Man Ozdiruvchi eleksir deb nom qo‘yvogan edim, Odamni shunaqa chiroyli ozdirib Yosh ko‘rsatib qo‘ydi.</blockquote>
+            <blockquote data-i18n="review3.text">Bu Kofe Haqiqatdan ham Ozdirishi shiddatli tezlikda, Man Ozdiruvchi eleksir deb nom qo‘yvogan edim, Odamni shunaqa chiroyli ozdirib Yosh ko‘rsatib qo‘ydi.</blockquote>
           </figure>
         </div>
       </div>
     </section>
 
     <section class="delivery wrap" id="delivery">
-      <h2>Buyurtma qanday yetib boradi</h2>
+      <h2 data-i18n="route.title">Buyurtma qanday yetib boradi</h2>
       <div class="route">
         <svg class="route__line" viewBox="0 0 1200 200" aria-hidden="true">
           <path d="M200 100C330 -20 470 -20 600 100S870 220 1000 100" class="route__track" />
@@ -186,63 +205,63 @@
         <ol class="steps">
           <li>
             <span class="steps__stop"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="17" y="5" width="30" height="54" rx="7" /><path d="M25 22h14M25 32h14M28 50h8" /></svg></span>
-            <h3>Raqamingizni qoldirasiz</h3>
-            <p>Ism va telefon raqam yetarli.</p>
+            <h3 data-i18n="step1.title">Raqamingizni qoldirasiz</h3>
+            <p data-i18n="step1.text">Ism va telefon raqam yetarli.</p>
           </li>
           <li>
             <span class="steps__stop"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 9l8 13-6 6c3 7 7 11 14 14l6-6 13 8c0 7-5 12-11 12C24 55 9 40 8 20 8 14 13 9 20 9ZM38 9c9 1 16 8 17 17M38 19c4 1 6 3 7 7" /></svg></span>
-            <h3>Operator qo‘ng‘iroq qiladi</h3>
-            <p>Manzil va sizga qulay kunni kelishib olamiz.</p>
+            <h3 data-i18n="step2.title">Operator qo‘ng‘iroq qiladi</h3>
+            <p data-i18n="step2.text">Manzil va sizga qulay kunni kelishib olamiz.</p>
           </li>
           <li>
             <span class="steps__stop"><img src="img/pack.webp" width="583" height="859" loading="lazy" alt="" /></span>
-            <h3>Qahvani olib boramiz</h3>
-            <p>Naqd pul, bank kartasi yoki onlayn to‘laysiz.</p>
+            <h3 data-i18n="step3.title">Qahvani olib boramiz</h3>
+            <p data-i18n="step3.text">Naqd pul, bank kartasi yoki onlayn to‘laysiz.</p>
           </li>
         </ol>
       </div>
       <div class="delivery__card">
         <div class="delivery__text">
-          <h3>Yetkazib berish</h3>
-          <p>Sifatli Vetnam qahvasi sizga maxsus qadoqlarda tez va ishonchli yetkazib beriladi. Bizning yetkazib berish xizmatimiz mahsulotni o‘ziga xos dizaynda qadoqlab, uning yangi va boy ta’mini saqlab qolish uchun barcha ehtiyot choralarini ko‘radi. Buyurtmani qabul qilganimizdan so‘ng, iloji boricha tezroq uyingizgacha yetkazamiz.</p>
-          <p>Agar muayyan vaqtda yoki qulay kunni belgilamoqchi bo‘lsangiz, buyurtma paytida bu haqda bizga xabar bering — biz hammasini sizga moslashtiramiz.</p>
-          <p class="delivery__cta">Buyurtma bering va sifatli qahva bilan zavqlaning!</p>
-          <a href="#contact" class="btn btn--dark">Buyurtma berish</a>
+          <h3 data-i18n="nav.delivery">Yetkazib berish</h3>
+          <p data-i18n="delivery.text1">Sifatli Vetnam qahvasi sizga maxsus qadoqlarda tez va ishonchli yetkazib beriladi. Bizning yetkazib berish xizmatimiz mahsulotni o‘ziga xos dizaynda qadoqlab, uning yangi va boy ta’mini saqlab qolish uchun barcha ehtiyot choralarini ko‘radi. Buyurtmani qabul qilganimizdan so‘ng, iloji boricha tezroq uyingizgacha yetkazamiz.</p>
+          <p data-i18n="delivery.text2">Agar muayyan vaqtda yoki qulay kunni belgilamoqchi bo‘lsangiz, buyurtma paytida bu haqda bizga xabar bering — biz hammasini sizga moslashtiramiz.</p>
+          <p class="delivery__cta" data-i18n="delivery.cta">Buyurtma bering va sifatli qahva bilan zavqlaning!</p>
+          <a href="#contact" class="btn btn--dark" data-i18n="order">Buyurtma berish</a>
         </div>
-        <img src="img/pack.webp" width="583" height="859" loading="lazy" alt="«Новая Я» qahvasining qadog‘i" />
+        <img src="img/pack.webp" width="583" height="859" loading="lazy" alt="«Новая Я» qahvasining to‘q sariq qadog‘i" data-i18n-attr="alt:pack.alt" />
       </div>
     </section>
 
     <section class="faq wrap" id="faq">
-      <h2>Tez-tez so‘raladigan savollar</h2>
+      <h2 data-i18n="faq.title">Tez-tez so‘raladigan savollar</h2>
       <div class="faq__list">
           <details>
-            <summary>Kofe tarkibi qanday?</summary>
-            <p>Mahsulotimiz sof Vetnam kofe donlaridan tayyorlanadi, hech qanday sun'iy qo‘shimchalarsiz</p>
+            <summary data-i18n="q1">Kofe tarkibi qanday?</summary>
+            <p data-i18n="a1">Mahsulotimiz sof Vetnam kofe donlaridan tayyorlanadi, hech qanday sun'iy qo‘shimchalarsiz</p>
           </details>
           <details>
-            <summary>Kofe qanday tayyorlanadi?</summary>
-            <p>Kofemiz an'anaviy Vetnam usulida qovurilib, maxsus texnologiya yordamida qadoqlanadi, bu esa uning ta'mi va xushbo‘yligini saqlab qoladi.</p>
+            <summary data-i18n="q2">Kofe qanday tayyorlanadi?</summary>
+            <p data-i18n="a2">Kofemiz an'anaviy Vetnam usulida qovurilib, maxsus texnologiya yordamida qadoqlanadi, bu esa uning ta'mi va xushbo‘yligini saqlab qoladi.</p>
           </details>
           <details>
-            <summary>Mahsulotlar sertifikatlanganmi?</summary>
-            <p>Ha, barcha mahsulotlarimiz xalqaro sifat standartlariga mos keluvchi sertifikatlarga ega.</p>
+            <summary data-i18n="q3">Mahsulotlar sertifikatlanganmi?</summary>
+            <p data-i18n="a3">Ha, barcha mahsulotlarimiz xalqaro sifat standartlariga mos keluvchi sertifikatlarga ega.</p>
           </details>
           <details>
-            <summary>Buyurtma berish jarayoni qanday amalga oshiriladi?</summary>
-            <p>Saytimiz orqali onlayn buyurtma berishingiz mumkin yoki operatorlarimizga murojaat qilishingiz mumkin.</p>
+            <summary data-i18n="q4">Buyurtma berish jarayoni qanday amalga oshiriladi?</summary>
+            <p data-i18n="a4">Saytimiz orqali onlayn buyurtma berishingiz mumkin yoki operatorlarimizga murojaat qilishingiz mumkin.</p>
           </details>
           <details>
-            <summary>To‘lov usullari qanday?</summary>
-            <p>Biz naqd pul, bank kartalari va onlayn to‘lov tizimlari orqali to‘lovlarni qabul qilamiz.</p>
+            <summary data-i18n="q5">To‘lov usullari qanday?</summary>
+            <p data-i18n="a5">Biz naqd pul, bank kartalari va onlayn to‘lov tizimlari orqali to‘lovlarni qabul qilamiz.</p>
           </details>
           <details>
-            <summary>Kofe iste'moli sog‘liq uchun xavfsizmi?</summary>
-            <p>Ha, mahsulotimiz tabiiy va hech qanday zararli qo‘shimchalarsiz tayyorlangan, me'yorida iste'mol qilinganda sog‘liq uchun foydalidir.</p>
+            <summary data-i18n="q6">Kofe iste'moli sog‘liq uchun xavfsizmi?</summary>
+            <p data-i18n="a6">Ha, mahsulotimiz tabiiy va hech qanday zararli qo‘shimchalarsiz tayyorlangan, me'yorida iste'mol qilinganda sog‘liq uchun foydalidir.</p>
           </details>
           <details>
-            <summary>Mahsulotlar allergenlarni o‘z ichiga oladimi?</summary>
-            <p>Mahsulotimiz tarkibida hech qanday allergen moddalar mavjud emas.</p>
+            <summary data-i18n="q7">Mahsulotlar allergenlarni o‘z ichiga oladimi?</summary>
+            <p data-i18n="a7">Mahsulotimiz tarkibida hech qanday allergen moddalar mavjud emas.</p>
           </details>
       </div>
     </section>
@@ -250,15 +269,15 @@
     <section class="order" id="contact">
       <div class="wrap order__in">
         <div>
-          <h2>Raqamingizni qoldiring, o‘zimiz qo‘ng‘iroq qilamiz</h2>
-          <p>Hozir gaplashmoqchimisiz? <a href="tel:+998508854404">+998 50 885 44 04</a></p>
+          <h2 data-i18n="contact.title">Raqamingizni qoldiring, o‘zimiz qo‘ng‘iroq qilamiz</h2>
+          <p><span data-i18n="contact.now">Hozir gaplashmoqchimisiz?</span> <a href="tel:+998508854404">+998 50 885 44 04</a></p>
         </div>
         <form id="telegramForm">
-          <label for="name">Ism</label>
+          <label for="name" data-i18n="form.name">Ism</label>
           <input id="name" type="text" name="name" autocomplete="given-name" required />
-          <label for="phone">Telefon raqam</label>
+          <label for="phone" data-i18n="form.phone">Telefon raqam</label>
           <input id="phone" type="tel" name="phone" autocomplete="tel" required />
-          <button type="submit" class="btn btn--dark">Buyurtma berish</button>
+          <button type="submit" class="btn btn--dark" data-i18n="order">Buyurtma berish</button>
           <div class="sent" id="sent">
             <svg class="burst" style="--x:225px;--y:37px;--r:-160deg" aria-hidden="true"><use href="#bean" /></svg>
             <svg class="burst" style="--x:186px;--y:162px;--r:185deg" aria-hidden="true"><use href="#bean" /></svg>
@@ -284,11 +303,11 @@
     <div class="wrap footer__in">
       <div class="footer__brand">
         <a href="./" class="logo"><img src="img/logo.webp" width="400" height="243" alt="Новая Я" /></a>
-        <p>«Новая Я» - Ozish uchun eng samarali vosita kofe bilan oson va xavfsiz!</p>
+        <p data-i18n="footer.text">«Новая Я» - Ozish uchun eng samarali vosita kofe bilan oson va xavfsiz!</p>
       </div>
-      <nav aria-label="Ijtimoiy tarmoqlar">
-        <a href="https://t.me/+TmEELAddugxQWVvz" target="_blank" rel="noopener">Telegram kanal</a>
-        <a href="https://t.me/novayakoffe" target="_blank" rel="noopener">Telegramda yozish</a>
+      <nav aria-label="Ijtimoiy tarmoqlar" data-i18n-attr="aria-label:nav.social">
+        <a href="https://t.me/+TmEELAddugxQWVvz" target="_blank" rel="noopener" data-i18n="footer.channel">Telegram kanal</a>
+        <a href="https://t.me/novayakoffe" target="_blank" rel="noopener" data-i18n="footer.chat">Telegramda yozish</a>
         <a href="https://www.instagram.com/ozdiruvchi_kofe" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.youtube.com/@ozdiruvchi_kofe" target="_blank" rel="noopener">YouTube</a>
       </nav>
@@ -299,10 +318,11 @@
   <a href="#contact" class="float-cta" aria-label="Buyurtma berish">
     <svg class="float-cta__bean" viewBox="0 0 80 110" aria-hidden="true"><use href="#bean" /></svg>
     <svg class="float-cta__phone" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 9l8 13-6 6c3 7 7 11 14 14l6-6 13 8c0 7-5 12-11 12C24 55 9 40 8 20 8 14 13 9 20 9ZM38 9c9 1 16 8 17 17M38 19c4 1 6 3 7 7" /></svg>
-    <span>Buyurtma berish</span>
+    <span data-i18n="order">Buyurtma berish</span>
   </a>
   <div id="toast" role="status" aria-live="polite"></div>
 
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
   <script src="js/effects.js"></script>
   <script src="js/adsense.js"></script>
