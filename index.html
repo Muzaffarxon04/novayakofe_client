@@ -177,15 +177,39 @@
 
     <section class="delivery wrap" id="delivery">
       <h2>Buyurtma qanday yetib boradi</h2>
-      <ol class="steps">
-        <li><h3>Raqamingizni qoldirasiz</h3><p>Ism va telefon raqam yetarli.</p></li>
-        <li><h3>Operator qo‘ng‘iroq qiladi</h3><p>Manzil va sizga qulay kunni kelishib olamiz.</p></li>
-        <li><h3>Qahvani olib boramiz</h3><p>Naqd pul, bank kartasi yoki onlayn to‘laysiz.</p></li>
-      </ol>
-      <div class="delivery__text">
-        <p>Sifatli Vetnam qahvasi sizga maxsus qadoqlarda tez va ishonchli yetkazib beriladi. Bizning yetkazib berish xizmatimiz mahsulotni o‘ziga xos dizaynda qadoqlab, uning yangi va boy ta’mini saqlab qolish uchun barcha ehtiyot choralarini ko‘radi. Buyurtmani qabul qilganimizdan so‘ng, iloji boricha tezroq uyingizgacha yetkazamiz.</p>
-        <p>Agar muayyan vaqtda yoki qulay kunni belgilamoqchi bo‘lsangiz, buyurtma paytida bu haqda bizga xabar bering — biz hammasini sizga moslashtiramiz.</p>
-        <p>Buyurtma bering va sifatli qahva bilan zavqlaning!</p>
+      <div class="route">
+        <svg class="route__line" viewBox="0 0 1200 200" aria-hidden="true">
+          <path d="M200 100C330 -20 470 -20 600 100S870 220 1000 100" class="route__track" />
+          <path d="M200 100C330 -20 470 -20 600 100S870 220 1000 100" class="route__path" pathLength="1" />
+          <g class="route__bean"><use href="#bean" x="-22" y="-30" width="44" height="60" /></g>
+        </svg>
+        <ol class="steps">
+          <li>
+            <span class="steps__stop"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="17" y="5" width="30" height="54" rx="7" /><path d="M25 22h14M25 32h14M28 50h8" /></svg></span>
+            <h3>Raqamingizni qoldirasiz</h3>
+            <p>Ism va telefon raqam yetarli.</p>
+          </li>
+          <li>
+            <span class="steps__stop"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 9l8 13-6 6c3 7 7 11 14 14l6-6 13 8c0 7-5 12-11 12C24 55 9 40 8 20 8 14 13 9 20 9ZM38 9c9 1 16 8 17 17M38 19c4 1 6 3 7 7" /></svg></span>
+            <h3>Operator qo‘ng‘iroq qiladi</h3>
+            <p>Manzil va sizga qulay kunni kelishib olamiz.</p>
+          </li>
+          <li>
+            <span class="steps__stop"><img src="img/pack.webp" width="583" height="859" loading="lazy" alt="" /></span>
+            <h3>Qahvani olib boramiz</h3>
+            <p>Naqd pul, bank kartasi yoki onlayn to‘laysiz.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="delivery__card">
+        <div class="delivery__text">
+          <h3>Yetkazib berish</h3>
+          <p>Sifatli Vetnam qahvasi sizga maxsus qadoqlarda tez va ishonchli yetkazib beriladi. Bizning yetkazib berish xizmatimiz mahsulotni o‘ziga xos dizaynda qadoqlab, uning yangi va boy ta’mini saqlab qolish uchun barcha ehtiyot choralarini ko‘radi. Buyurtmani qabul qilganimizdan so‘ng, iloji boricha tezroq uyingizgacha yetkazamiz.</p>
+          <p>Agar muayyan vaqtda yoki qulay kunni belgilamoqchi bo‘lsangiz, buyurtma paytida bu haqda bizga xabar bering — biz hammasini sizga moslashtiramiz.</p>
+          <p class="delivery__cta">Buyurtma bering va sifatli qahva bilan zavqlaning!</p>
+          <a href="#contact" class="btn btn--dark">Buyurtma berish</a>
+        </div>
+        <img src="img/pack.webp" width="583" height="859" loading="lazy" alt="«Новая Я» qahvasining qadog‘i" />
       </div>
     </section>
 
