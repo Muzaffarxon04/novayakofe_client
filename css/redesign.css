@@ -50,7 +50,8 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
 .hero__body { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 24px; min-height: min(calc(100svh - 84px), 860px); padding-block: 0 110px; }
 .hero__text { position: relative; z-index: 2; }
 .hero__text h1 span { display: block; }
-.hero__text p { max-width: 26em; margin: 28px 0 36px; font-size: 21px; font-weight: 500; }
+.hero__text p { max-width: 26em; margin: 28px 0 36px; font-size: 21px; font-weight: 400; }
+.hero__text strong { font-weight: 700; }
 .hero__text .btn { padding: 22px 44px; font-size: 20px; }
 .hero__pack { position: relative; display: grid; place-items: center; perspective: 1100px; }
 .pack { position: relative; width: min(62%, 410px); filter: saturate(1.15) brightness(1.05) drop-shadow(0 34px 28px rgb(70 22 0 / .45)); transform: translate(6%, 5%) rotateY(calc(var(--mx, 0) * 16deg)) rotateX(calc(var(--my, 0) * -10deg)) rotate(6deg); transition: transform .25s ease-out; }
