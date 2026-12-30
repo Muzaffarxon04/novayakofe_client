@@ -96,6 +96,7 @@
     'footer.text': ['«Новая Я» - Озиш учун энг самарали восита кофе билан осон ва хавфсиз!', '«Новая Я» - Самое эффективное средство для похудения: с кофе легко и безопасно!', 'Новая Я - The most effective way to lose weight: easy and safe with coffee!', '«Новая Я» - Арықтаудың ең тиімді құралы: кофемен оңай әрі қауіпсіз!'],
     'footer.channel': ['Телеграм канал', 'Телеграм-канал', 'Telegram channel', 'Телеграм арна'],
     'footer.chat': ['Телеграмда ёзиш', 'Написать в Телеграм', 'Message on Telegram', 'Телеграмда жазу'],
+    'footer.dev': ['Дастурчи:', 'Разработчик:', 'Developed by', 'Әзірлеуші:'],
   };
 
   // Faqat skriptlar ishlatadigan matnlar: [o'zbekcha, ўзбекча, русский, English, қазақша].
