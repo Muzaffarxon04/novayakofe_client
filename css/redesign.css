@@ -210,7 +210,7 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
 .footer__in, .footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
 .footer__in { justify-content: space-between; }
 .footer__brand p { max-width: 20em; margin-top: 12px; color: #d3bfb6; font-size: 16px; }
-.footer__dev { flex-basis: 100%; margin-top: 12px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / .16); color: #d3bfb6; font-size: 15px; }
+.footer__dev { flex-basis: 100%; margin-top: 12px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / .16); color: #d3bfb6; font-size: 15px; text-wrap: balance; }
 .footer__dev a { color: #fff; font-weight: 600; }
 
 /* Doimiy suzuvchi tugma */
