@@ -4,6 +4,7 @@
   const CODES = { uz: 'UZ', 'uz-Cyrl': 'ЎЗ', ru: 'RU', en: 'EN', kk: 'KZ' };
   const COLUMN = { 'uz-Cyrl': 0, ru: 1, en: 2, kk: 3 };
 
+  const DEV = '<a href="https://t.me/muzaffarxon_dev" target="_blank" rel="noopener">Muzaffarxon</a>';
   const TEXT = {
     'title': ['Новая Я - Оздирувчи Кофе', 'Новая Я - Кофе для похудения', 'Новая Я - Slimming Coffee', 'Новая Я - Арықтататын кофе'],
     'skip': ['Асосий қисмга ўтиш', 'Перейти к содержанию', 'Skip to content', 'Негізгі бөлімге өту'],
@@ -96,7 +97,7 @@
     'footer.text': ['«Новая Я» - Озиш учун энг самарали восита кофе билан осон ва хавфсиз!', '«Новая Я» - Самое эффективное средство для похудения: с кофе легко и безопасно!', 'Новая Я - The most effective way to lose weight: easy and safe with coffee!', '«Новая Я» - Арықтаудың ең тиімді құралы: кофемен оңай әрі қауіпсіз!'],
     'footer.channel': ['Телеграм канал', 'Телеграм-канал', 'Telegram channel', 'Телеграм арна'],
     'footer.chat': ['Телеграмда ёзиш', 'Написать в Телеграм', 'Message on Telegram', 'Телеграмда жазу'],
-    'footer.dev': ['Дастурчи:', 'Разработчик:', 'Developed by', 'Әзірлеуші:'],
+    'footer.dev': [`${DEV} томонидан яратилган`, `Сайт создан ${DEV}`, `Developed by ${DEV}`, `${DEV} жасаған`],
   };
 
   // Faqat skriptlar ishlatadigan matnlar: [o'zbekcha, ўзбекча, русский, English, қазақша].
