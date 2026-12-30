@@ -184,7 +184,7 @@ function sendOrder(body) {
 // ---------- Hisobot ----------
 // Kunlik sonlar "STATS_2026-12-30" ko'rinishida saqlanadi. Ism, telefon va IP saqlanmaydi.
 
-const SOURCES = { google: 'Google', yandex: 'Yandex', telegram: 'Telegram', instagram: 'Instagram', facebook: 'Facebook', youtube: 'YouTube', direct: 'To‘g‘ridan-to‘g‘ri', other: 'Boshqa saytlar' };
+const SOURCES = { google: 'Google', yandex: 'Yandex', telegram: 'Telegram', instagram: 'Instagram', facebook: 'Facebook', youtube: 'YouTube', direct: 'Link orqali', other: 'Boshqa saytlar' };
 const LABELS = {
   source: SOURCES,
   orderSource: SOURCES,
