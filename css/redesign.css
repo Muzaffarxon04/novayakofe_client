@@ -210,6 +210,8 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
 .footer__in, .footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
 .footer__in { justify-content: space-between; }
 .footer__brand p { max-width: 20em; margin-top: 12px; color: #d3bfb6; font-size: 16px; }
+.footer__dev { flex-basis: 100%; margin-top: 12px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / .16); color: #d3bfb6; font-size: 15px; }
+.footer__dev a { color: #fff; font-weight: 600; }
 
 /* Doimiy suzuvchi tugma */
 .float-cta { position: fixed; right: 28px; bottom: 28px; z-index: 10; display: flex; align-items: center; justify-content: center; gap: 14px; width: 256px; height: 68px; border-radius: 34px; background: var(--bean); box-shadow: 0 0 0 3px #fff, 0 14px 30px rgb(50 23 14 / .35); color: #fff; font-size: 19px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: width .45s cubic-bezier(.3, 1.2, .4, 1), background .3s; }
