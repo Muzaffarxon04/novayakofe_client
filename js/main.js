@@ -10,10 +10,13 @@ burger.addEventListener('click', () => setMenu(!nav.classList.contains('is-open'
 nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
-// Forma ko'ringanda pastdagi tugma yashirinadi.
-const mobileCta = document.querySelector('.mobile-cta');
+// Suzuvchi tugma doim ko'rinadi. Forma ochiq turganda uni to'smaslik uchun qo'ng'iroq tugmasiga aylanadi.
+const floatCta = document.querySelector('.float-cta');
 new IntersectionObserver(([entry]) => {
-  mobileCta.classList.toggle('is-hidden', entry.isIntersecting);
+  const call = entry.isIntersecting;
+  floatCta.classList.toggle('is-call', call);
+  floatCta.href = call ? 'tel:+998508854404' : '#contact';
+  floatCta.setAttribute('aria-label', call ? 'Qo‘ng‘iroq qilish: +998 50 885 44 04' : 'Buyurtma berish');
 }).observe(document.getElementById('contact'));
 
   const botToken = '7803746265:AAGK7Gz86PijJKYCTV7Yx3VXOCc0iGXh1zY';
