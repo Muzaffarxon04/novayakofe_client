@@ -36,6 +36,7 @@
 <meta name="geo.region" content="UZ">
 
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="shortcut icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <meta name="apple-mobile-web-app-title" content="Новая Я" />
@@ -69,12 +70,13 @@
       <svg class="bean" style="left:98%;top:48%;width:44px;--r:10deg;--z:0.6"><use href="#bean" /></svg>
     </div>
     <header class="header wrap">
-      <a href="./" class="wordmark">Новая Я</a>
+      <a href="./" class="logo"><img src="img/logo-dark.webp" width="400" height="243" alt="Новая Я" /></a>
       <nav class="nav" id="nav" aria-label="Asosiy menyu">
         <a href="#about">Qahva haqida</a>
         <a href="#review">Sharhlar</a>
         <a href="#delivery">Yetkazib berish</a>
         <a href="#faq">Savollar</a>
+        <a href="#contact">Aloqa</a>
       </nav>
       <a href="tel:+998508854404" class="header__phone">+998 50 885 44 04</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menyu</button>
@@ -82,7 +84,7 @@
     <div class="hero__body wrap">
       <div class="hero__text">
         <h1><span>Yangi men</span> <span>bir finjon</span> <span>qahvadan</span> <span>boshlanadi</span></h1>
-        <p>«Новая Я» — Vetnamning ozdiruvchi qahvasi. O‘zbekiston bo‘ylab yetkazib beramiz.</p>
+        <p>Vetnamning eng sifatli va xavfsiz ozdiruvchi qahvasi endi O‘zbekistonda</p>
         <a href="#contact" class="btn btn--dark">Buyurtma berish</a>
       </div>
       <div class="hero__pack">
@@ -136,20 +138,31 @@
       </div>
     </section>
 
+    <section class="why wrap">
+      <h2>Nega aynan «Новая Я»?</h2>
+      <p>Vetnam qahvasi — oliy navli va betakror ta’mga ega qahva turi bo‘lib, u boshqa qahva va turli qo‘shimchalardan kuchliroqdir. Eng muhimi, bu qahva inson organizmi uchun butunlay xavfsiz va zararli moddalar saqlamaydi. Vetnam qahvasi tabiiy usulda yetishtirilgan, sifatiga alohida e’tibor qaratilgan hamda u tanaga tetiklik va quvvat bag‘ishlaydi. Yangi kunni boshlash yoki charchoqni chiqarish uchun ideal tanlov!</p>
+    </section>
+
     <section class="reviews" id="review">
       <div class="wrap">
-        <h2>Mijozlarimiz nima deydi</h2>
+        <h2>Mamnun mijozlarimizning fikrlari</h2>
         <div class="reviews__list">
           <figure>
-            <blockquote>Kofega gap yoq meni nafsim yomon edi abetda kamida 2 bo‘lak non yerdim, bugun birinchi kundayoq yarim tog‘ram yedim, ishtahamni blokladi zo‘r, ishilarga rivoj!</blockquote>
-            <figcaption>Dilafruz</figcaption>
+            <div class="stars" role="img" aria-label="5 dan 4 yulduz">★★★★<span>★</span></div>
+            <blockquote>«Новая Я» - Qahvasini ichib 1 oyda 12kg vazn tashladim, rahmat kottakon, yana olaman!</blockquote>
+            <figcaption><img src="img/review-surayyo.webp" width="64" height="64" loading="lazy" alt="" />Surayyo Xalilova</figcaption>
           </figure>
           <figure>
+            <div class="stars" role="img" aria-label="5 dan 4 yulduz">★★★★<span>★</span></div>
+            <blockquote>Kofega gap yoq meni nafsim yomon edi abetda kamida 2 bo‘lak non yerdim, bugun birinchi kundayoq yarim tog‘ram yedim, ishtahamni blokladi zo‘r, ishilarga rivoj!</blockquote>
+            <figcaption><img src="img/review-dilafruz.webp" width="64" height="64" loading="lazy" alt="" />Dilafruz</figcaption>
+          </figure>
+          <figure>
+            <div class="stars" role="img" aria-label="5 dan 5 yulduz">★★★★★<span></span></div>
             <blockquote>Bu Kofe Haqiqatdan ham Ozdirishi shiddatli tezlikda, Man Ozdiruvchi eleksir deb nom qo‘yvogan edim, Odamni shunaqa chiroyli ozdirib Yosh ko‘rsatib qo‘ydi.</blockquote>
-            <figcaption>Dilnoza</figcaption>
+            <figcaption><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXHxjhLXXNHugfe925FQ00zWqa8DW0HNvG6Y7VwvtViatEhQZ3FITy4Gym96qoPWZDPn8&usqp=CAU" width="64" height="64" loading="lazy" alt="" />Dilnoza</figcaption>
           </figure>
         </div>
-        <p class="reviews__note">Bu mijozlarning shaxsiy fikri. Natija har kimda har xil bo‘ladi.</p>
       </div>
     </section>
 
@@ -160,30 +173,43 @@
         <li><h3>Operator qo‘ng‘iroq qiladi</h3><p>Manzil va sizga qulay kunni kelishib olamiz.</p></li>
         <li><h3>Qahvani olib boramiz</h3><p>Naqd pul, bank kartasi yoki onlayn to‘laysiz.</p></li>
       </ol>
+      <div class="delivery__text">
+        <p>Sifatli Vetnam qahvasi sizga maxsus qadoqlarda tez va ishonchli yetkazib beriladi. Bizning yetkazib berish xizmatimiz mahsulotni o‘ziga xos dizaynda qadoqlab, uning yangi va boy ta’mini saqlab qolish uchun barcha ehtiyot choralarini ko‘radi. Buyurtmani qabul qilganimizdan so‘ng, iloji boricha tezroq uyingizgacha yetkazamiz.</p>
+        <p>Agar muayyan vaqtda yoki qulay kunni belgilamoqchi bo‘lsangiz, buyurtma paytida bu haqda bizga xabar bering — biz hammasini sizga moslashtiramiz.</p>
+        <p>Buyurtma bering va sifatli qahva bilan zavqlaning!</p>
+      </div>
     </section>
 
     <section class="faq wrap" id="faq">
       <h2>Tez-tez so‘raladigan savollar</h2>
       <div class="faq__list">
           <details>
-            <summary>Qahva tarkibi qanday?</summary>
-            <p>Mahsulotimiz sof Vetnam qahva donlaridan tayyorlanadi, sun’iy qo‘shimchalarsiz.</p>
+            <summary>Kofe tarkibi qanday?</summary>
+            <p>Mahsulotimiz sof Vetnam kofe donlaridan tayyorlanadi, hech qanday sun'iy qo‘shimchalarsiz</p>
           </details>
           <details>
-            <summary>Qahva qanday tayyorlanadi?</summary>
-            <p>Donlar an’anaviy Vetnam usulida qovuriladi va ta’mi hamda xushbo‘yligi saqlanadigan qilib qadoqlanadi.</p>
+            <summary>Kofe qanday tayyorlanadi?</summary>
+            <p>Kofemiz an'anaviy Vetnam usulida qovurilib, maxsus texnologiya yordamida qadoqlanadi, bu esa uning ta'mi va xushbo‘yligini saqlab qoladi.</p>
           </details>
           <details>
-            <summary>Mahsulot sertifikatlanganmi?</summary>
-            <p>Ha, mahsulotimiz xalqaro sifat standartlariga mos sertifikatlarga ega.</p>
+            <summary>Mahsulotlar sertifikatlanganmi?</summary>
+            <p>Ha, barcha mahsulotlarimiz xalqaro sifat standartlariga mos keluvchi sertifikatlarga ega.</p>
           </details>
           <details>
-            <summary>Kimlar ehtiyot bo‘lishi kerak?</summary>
-            <p>Homilador yoki emizikli bo‘lsangiz, dori ichsangiz yoki kofeinga sezgir bo‘lsangiz, avval shifokor bilan maslahatlashing.</p>
+            <summary>Buyurtma berish jarayoni qanday amalga oshiriladi?</summary>
+            <p>Saytimiz orqali onlayn buyurtma berishingiz mumkin yoki operatorlarimizga murojaat qilishingiz mumkin.</p>
           </details>
           <details>
-            <summary>Allergiyam bor, ichsam bo‘ladimi?</summary>
-            <p>Avval qadoqdagi tarkibni o‘qing yoki buyurtma paytida operatordan so‘rang.</p>
+            <summary>To‘lov usullari qanday?</summary>
+            <p>Biz naqd pul, bank kartalari va onlayn to‘lov tizimlari orqali to‘lovlarni qabul qilamiz.</p>
+          </details>
+          <details>
+            <summary>Kofe iste'moli sog‘liq uchun xavfsizmi?</summary>
+            <p>Ha, mahsulotimiz tabiiy va hech qanday zararli qo‘shimchalarsiz tayyorlangan, me'yorida iste'mol qilinganda sog‘liq uchun foydalidir.</p>
+          </details>
+          <details>
+            <summary>Mahsulotlar allergenlarni o‘z ichiga oladimi?</summary>
+            <p>Mahsulotimiz tarkibida hech qanday allergen moddalar mavjud emas.</p>
           </details>
       </div>
     </section>
@@ -207,7 +233,10 @@
 
   <footer class="footer">
     <div class="wrap footer__in">
-      <a href="./" class="wordmark">Новая Я</a>
+      <div class="footer__brand">
+        <a href="./" class="logo"><img src="img/logo.webp" width="400" height="243" alt="Новая Я" /></a>
+        <p>«Новая Я» - Ozish uchun eng samarali vosita kofe bilan oson va xavfsiz!</p>
+      </div>
       <nav aria-label="Ijtimoiy tarmoqlar">
         <a href="https://t.me/+TmEELAddugxQWVvz" target="_blank" rel="noopener">Telegram kanal</a>
         <a href="https://t.me/novayakoffe" target="_blank" rel="noopener">Telegramda yozish</a>
