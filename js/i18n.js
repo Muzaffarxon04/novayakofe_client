@@ -129,7 +129,21 @@
     return (lang !== 'uz' && TEXT[key]?.[COLUMN[lang]]) || original[key];
   };
 
-  const select = document.getElementById('lang');
+  const picker = document.getElementById('lang');
+  const toggle = picker.querySelector('.lang__btn');
+  const options = [...picker.querySelectorAll('[data-lang]')];
+
+  function markCurrent() {
+    options.forEach((el) => {
+      if (el.dataset.lang === lang) el.setAttribute('aria-current', 'true');
+      else el.removeAttribute('aria-current');
+    });
+  }
+
+  function setOpen(open) {
+    picker.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open);
+  }
 
   function apply(next) {
     lang = CODES[next] ? next : 'uz';
@@ -138,7 +152,7 @@
       else el.setAttribute(kind, t(key));
     });
     document.documentElement.lang = lang;
-    select.value = lang;
+    markCurrent();
     document.getElementById('langCode').textContent = CODES[lang];
     dispatchEvent(new Event('langchange'));
   }
@@ -147,10 +161,33 @@
   let saved = null;
   try { saved = localStorage.getItem('lang'); } catch {}
   if (saved && saved !== 'uz') apply(saved);
+  markCurrent();
   document.documentElement.classList.remove('i18n-wait');
 
-  select.addEventListener('change', () => {
-    apply(select.value);
+  toggle.addEventListener('click', () => setOpen(!picker.classList.contains('is-open')));
+
+  options.forEach((el) => el.addEventListener('click', () => {
+    apply(el.dataset.lang);
     try { localStorage.setItem('lang', lang); } catch {}
+    setOpen(false);
+    toggle.focus();
+  }));
+
+  // Klaviatura: strelkalar bilan yurish, Escape bilan yopish.
+  picker.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && picker.classList.contains('is-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault();
+    setOpen(true);
+    const from = options.indexOf(document.activeElement);
+    const step = e.key === 'ArrowDown' ? 1 : -1;
+    const next = from < 0 ? options.findIndex((el) => el.dataset.lang === lang) : (from + step + options.length) % options.length;
+    options[next].focus();
   });
+
+  document.addEventListener('click', (e) => { if (!picker.contains(e.target)) setOpen(false); });
+  picker.addEventListener('focusout', (e) => { if (e.relatedTarget && !picker.contains(e.relatedTarget)) setOpen(false); });
 })();

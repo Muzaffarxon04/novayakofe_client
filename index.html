@@ -88,16 +88,16 @@
         <a href="#contact" data-i18n="nav.contact">Aloqa</a>
       </nav>
       <a href="tel:+998508854404" class="header__phone">+998 50 885 44 04</a>
-      <label class="lang">
-        <span id="langCode" aria-hidden="true">UZ</span>
-        <select id="lang" aria-label="Til" data-i18n-attr="aria-label:lang">
-          <option value="uz" lang="uz">O‘zbekcha</option>
-          <option value="uz-Cyrl" lang="uz-Cyrl">Ўзбекча</option>
-          <option value="ru" lang="ru">Русский</option>
-          <option value="en" lang="en">English</option>
-          <option value="kk" lang="kk">Қазақша</option>
-        </select>
-      </label>
+      <div class="lang" id="lang">
+        <button type="button" class="lang__btn" aria-expanded="false" aria-controls="langList" aria-label="Til" data-i18n-attr="aria-label:lang"><span id="langCode">UZ</span></button>
+        <ul class="lang__list" id="langList">
+          <li><button type="button" data-lang="uz" lang="uz"><span class="lang__code" aria-hidden="true">UZ</span>O‘zbekcha<svg class="lang__mark" viewBox="0 0 80 110" aria-hidden="true"><use href="#bean" /></svg></button></li>
+          <li><button type="button" data-lang="uz-Cyrl" lang="uz-Cyrl"><span class="lang__code" aria-hidden="true">ЎЗ</span>Ўзбекча<svg class="lang__mark" viewBox="0 0 80 110" aria-hidden="true"><use href="#bean" /></svg></button></li>
+          <li><button type="button" data-lang="ru" lang="ru"><span class="lang__code" aria-hidden="true">RU</span>Русский<svg class="lang__mark" viewBox="0 0 80 110" aria-hidden="true"><use href="#bean" /></svg></button></li>
+          <li><button type="button" data-lang="en" lang="en"><span class="lang__code" aria-hidden="true">EN</span>English<svg class="lang__mark" viewBox="0 0 80 110" aria-hidden="true"><use href="#bean" /></svg></button></li>
+          <li><button type="button" data-lang="kk" lang="kk"><span class="lang__code" aria-hidden="true">KZ</span>Қазақша<svg class="lang__mark" viewBox="0 0 80 110" aria-hidden="true"><use href="#bean" /></svg></button></li>
+        </ul>
+      </div>
       <button class="burger" type="button" aria-expanded="false" aria-controls="nav" data-i18n="nav.menu">Menyu</button>
     </header>
     <div class="hero__body wrap">

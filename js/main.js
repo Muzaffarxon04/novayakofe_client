@@ -7,6 +7,7 @@ function setMenu(open) {
 }
 
 burger.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+document.addEventListener('click', (e) => { if (!e.target.closest('.nav, .burger')) setMenu(false); });
 nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
