@@ -65,6 +65,18 @@ new IntersectionObserver(([entry]) => {
       }
     });
 
+    // Yuborilgandan keyingi animatsiya: forma qahva bilan to'ladi, keyin ochiladi.
+    function showSent() {
+      const sent = document.getElementById('sent');
+      const text = document.getElementById('sentText');
+      text.innerHTML = '<strong>Buyurtmangiz yuborildi!</strong><span>Tez orada o‘zimiz qo‘ng‘iroq qilamiz.</span>';
+      sent.classList.add('is-on');
+      setTimeout(() => {
+        sent.classList.remove('is-on');
+        text.textContent = '';
+      }, 6000);
+    }
+
     document.getElementById('telegramForm').addEventListener('submit', function (e) {
       e.preventDefault();
 
@@ -78,6 +90,10 @@ new IntersectionObserver(([entry]) => {
 
       const message = `Ism: ${nameInput?.value}\nTelefon: ${phoneInput?.value?.toString()?.split(" ").join("")}`;
       
+      const button = e.target.querySelector('button[type="submit"]');
+      button.disabled = true;
+      button.textContent = 'Yuborilmoqda…';
+
       fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -92,7 +108,7 @@ new IntersectionObserver(([entry]) => {
    
 
         if (data.ok) {
-          showToast("Buyurtmangiz yuborildi. Tez orada qo‘ng‘iroq qilamiz!");
+          showSent();
           document.getElementById('telegramForm').reset();
             phoneInput.value = "+998 ";
         } else {
@@ -102,6 +118,10 @@ new IntersectionObserver(([entry]) => {
       .catch(error => {
         console.error("Xatolik:", error.message);
         showToast("Buyurtma yuborilmadi. Qayta urinib ko‘ring yoki qo‘ng‘iroq qiling.");
+      })
+      .finally(() => {
+        button.disabled = false;
+        button.textContent = 'Buyurtma berish';
       });
     });
 

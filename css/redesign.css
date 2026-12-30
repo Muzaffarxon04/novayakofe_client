@@ -77,6 +77,13 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
   .ya__ice { animation: bob 4s ease-in-out infinite alternate; }
   .bean use { transform-origin: 50% 50%; animation: bob 3.6s ease-in-out infinite alternate; }
   .bean:nth-child(even) use { animation-duration: 5s; animation-direction: alternate-reverse; }
+  .sent.is-on .sent__coffee { animation: brew 1.3s cubic-bezier(.4, 0, .2, 1) both; }
+  .sent.is-on .sent__coffee svg { animation: ripple 1.3s linear infinite; }
+  .sent.is-on .sent__text { animation: rise .6s .85s cubic-bezier(.2, .9, .3, 1.2) both; }
+  .sent.is-on .burst { animation: burst 1.5s .8s cubic-bezier(.1, .8, .3, 1) both; }
+  @keyframes brew { from { transform: translateY(calc(100% + 36px)); } }
+  @keyframes ripple { to { transform: translateX(-50%); } }
+  @keyframes burst { 0% { opacity: 0; transform: scale(.3); } 20% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
   @keyframes rise { from { transform: translateY(60px) rotate(3deg); opacity: 0; } }
   @keyframes drop { from { transform: translate(6%, -90%) rotate(-24deg); opacity: 0; } }
   @keyframes pour { from { transform: translateY(640px); } }
@@ -134,7 +141,18 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
 .order__in { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: clamp(32px, 7vw, 96px); }
 .order p { margin-top: 24px; font-size: 20px; font-weight: 500; }
 .order p a { font-weight: 700; white-space: nowrap; }
-.order form { display: grid; }
+.order form { position: relative; display: grid; }
+.btn:disabled { opacity: .7; cursor: wait; }
+
+/* Buyurtma yuborilgandagi animatsiya */
+.sent { position: absolute; inset: -28px; z-index: 2; visibility: hidden; opacity: 0; transition: opacity .4s, visibility .4s; }
+.sent.is-on { visibility: visible; opacity: 1; }
+.sent__cup { position: absolute; inset: 0; overflow: hidden; border-radius: 32px; background: #fff; }
+.sent__coffee { position: absolute; inset: 0; background: linear-gradient(#a55a2a, #3f1b0d); }
+.sent__coffee svg { position: absolute; left: 0; bottom: calc(100% - 1px); width: 200%; height: 36px; fill: #a55a2a; }
+.sent__text { position: absolute; inset: 0; display: grid; align-content: center; gap: 14px; padding: 32px; color: #fff; text-align: center; font-size: 20px; font-weight: 500; }
+.sent__text strong { font: 900 clamp(34px, 3.4vw, 48px)/1.05 var(--display); letter-spacing: -.02em; }
+.burst { position: absolute; top: 50%; left: 50%; z-index: 1; width: 44px; height: 60px; margin: -30px 0 0 -22px; overflow: visible; opacity: 0; }
 .order label { margin-bottom: 8px; font-weight: 600; }
 .order input { width: 100%; margin-bottom: 22px; border: 0; border-radius: 14px; padding: 17px 20px; background: #fff; color: var(--bean); font: 500 18px/1.3 Onest, sans-serif; }
 .order input:focus-visible { outline: 3px solid var(--bean); outline-offset: 2px; }
@@ -158,6 +176,8 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
 @media (max-width: 860px) {
   body { font-size: 17px; }
   .wrap { width: calc(100% - 40px); }
+  .order { overflow: hidden; }
+  .sent { inset: -16px -8px; }
   .logo img { height: 60px; }
   .burger { display: block; margin-left: auto; }
   .header__phone { display: none; }
