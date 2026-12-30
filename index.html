@@ -50,7 +50,10 @@
     // Oldin boshqa til tanlangan bo'lsa, o'sha tildagi sahifa ochiladi.
     try {
       const lang = localStorage.getItem('lang');
-      if (['uz-Cyrl', 'ru', 'en', 'kk'].includes(lang)) location.replace(`${lang.toLowerCase()}/${location.search}${location.hash}`);
+      if (['uz-Cyrl', 'ru', 'en', 'kk'].includes(lang)) {
+        sessionStorage.setItem('ref', document.referrer);
+        location.replace(`${lang.toLowerCase()}/${location.search}${location.hash}`);
+      }
     } catch {}
   </script>
   <script type="application/ld+json">
@@ -350,6 +353,7 @@
   <div id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/i18n.js"></script>
+  <script src="js/stats.js"></script>
   <script src="js/main.js"></script>
   <script src="js/effects.js"></script>
   <script src="js/adsense.js"></script>

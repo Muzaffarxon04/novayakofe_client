@@ -27,9 +27,6 @@ new IntersectionObserver(([entry]) => {
   updateFloatCta();
 }).observe(document.getElementById('contact'));
 
-  const botToken = '7803746265:AAGK7Gz86PijJKYCTV7Yx3VXOCc0iGXh1zY';
-    const chatId = '-1002316778057';
-
     // Toast funksiyasi
     function showToast(message) {
       let toast = document.getElementById("toast");
@@ -99,19 +96,13 @@ new IntersectionObserver(([entry]) => {
         return;
       }
 
-      const message = `Ism: ${nameInput?.value}\nTelefon: ${phoneInput?.value?.toString()?.split(" ").join("")}`;
-      
       const button = e.target.querySelector('button[type="submit"]');
       button.disabled = true;
       button.textContent = t('sending');
 
-      fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+      fetch(API_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: message
-        })
+        body: JSON.stringify({ type: 'order', name: nameInput.value, phone: phoneInput.value, source })
       })
       .then(response => response.json())
       .then(data => {
