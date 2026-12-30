@@ -1,6 +1,6 @@
 {
-  "name": "MyWebSite",
-  "short_name": "MySite",
+  "name": "Новая Я",
+  "short_name": "Новая Я",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
@@ -15,7 +15,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#13e18a",
+  "theme_color": "#E0782F",
   "background_color": "#ffffff",
   "display": "standalone"
 }
