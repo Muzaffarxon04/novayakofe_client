@@ -110,12 +110,15 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
 
 /* Sharhlar */
 .reviews { background: var(--bean); color: #fff; padding-block: var(--gap); }
-.reviews__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 6vw, 88px); margin-top: 56px; }
-.reviews blockquote { font-size: clamp(20px, 1.7vw, 24px); font-weight: 500; line-height: 1.4; }
-.reviews figcaption { display: flex; align-items: center; gap: 16px; margin-top: 24px; font-weight: 600; }
-.reviews figcaption img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: top; }
-.stars { margin-bottom: 14px; color: var(--orange); font-size: 24px; letter-spacing: 3px; }
-.stars span { color: #6e4a3b; }
+.reviews h2 { text-align: center; }
+.reviews__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 112px; }
+.reviews figure { padding: 0 32px 40px; border-radius: 32px; background: #fff; color: var(--bean); text-align: center; }
+.reviews figcaption { display: grid; justify-items: center; }
+.reviews figcaption img { width: 104px; height: 104px; margin-top: -52px; border: 5px solid var(--orange); border-radius: 50%; object-fit: cover; object-position: top; }
+.reviews__name { margin-top: 16px; font: 900 clamp(22px, 2vw, 28px)/1.1 var(--display); }
+.stars { margin-top: 8px; color: var(--orange); font-size: 24px; line-height: 1.2; letter-spacing: 3px; }
+.stars span { color: #dccfd0; }
+.reviews blockquote { margin-top: 18px; font-size: 19px; font-weight: 500; line-height: 1.5; text-wrap: pretty; }
 
 /* Yetkazib berish */
 .delivery { padding-block: var(--gap); }
@@ -137,7 +140,7 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
 .faq details p { padding: 0 48px 24px 0; color: var(--bean-soft); }
 
 /* Buyurtma */
-.order { background: var(--orange); padding-block: var(--gap); }
+.order { overflow: hidden; background: var(--orange); padding-block: var(--gap); }
 .order__in { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: clamp(32px, 7vw, 96px); }
 .order p { margin-top: 24px; font-size: 20px; font-weight: 500; }
 .order p a { font-weight: 700; white-space: nowrap; }
@@ -176,8 +179,9 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
 @media (max-width: 860px) {
   body { font-size: 17px; }
   .wrap { width: calc(100% - 40px); }
-  .order { overflow: hidden; }
   .sent { inset: -16px -8px; }
+  .reviews__list { gap: 80px; margin-top: 96px; }
+  .reviews figure { padding-inline: 24px; }
   .logo img { height: 60px; }
   .burger { display: block; margin-left: auto; }
   .header__phone { display: none; }
