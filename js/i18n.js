@@ -4,6 +4,8 @@
   const CODES = { uz: 'UZ', 'uz-Cyrl': 'ЎЗ', ru: 'RU', en: 'EN', kk: 'KZ' };
   const COLUMN = { 'uz-Cyrl': 0, ru: 1, en: 2, kk: 3 };
 
+  // Footer'dagi yil har yili o'zi yangilanadi.
+  const YEAR = Math.max(2026, new Date().getFullYear());
   const DEV = '<a href="https://t.me/muzaffarxon_dev" target="_blank" rel="noopener">Muzaffarxon</a>';
   const TEXT = {
     'title': ['Новая Я - Оздирувчи Кофе', 'Новая Я - Кофе для похудения', 'Новая Я - Slimming Coffee', 'Новая Я - Арықтататын кофе'],
@@ -97,7 +99,7 @@
     'footer.text': ['«Новая Я» - Озиш учун энг самарали восита кофе билан осон ва хавфсиз!', '«Новая Я» - Самое эффективное средство для похудения: с кофе легко и безопасно!', 'Новая Я - The most effective way to lose weight: easy and safe with coffee!', '«Новая Я» - Арықтаудың ең тиімді құралы: кофемен оңай әрі қауіпсіз!'],
     'footer.channel': ['Телеграм канал', 'Телеграм-канал', 'Telegram channel', 'Телеграм арна'],
     'footer.chat': ['Телеграмда ёзиш', 'Написать в Телеграм', 'Message on Telegram', 'Телеграмда жазу'],
-    'footer.dev': [`© 2026 ${DEV} томонидан ишлаб чиқилган`, `© 2026 Разработано ${DEV}`, `© 2026 Developed by ${DEV}`, `© 2026 ${DEV} әзірлеген`],
+    'footer.dev': [`© ${YEAR} ${DEV} томонидан ишлаб чиқилган`, `© ${YEAR} Разработано ${DEV}`, `© ${YEAR} Developed by ${DEV}`, `© ${YEAR} ${DEV} әзірлеген`],
   };
 
   // Faqat skriptlar ishlatadigan matnlar: [o'zbekcha, ўзбекча, русский, English, қазақша].
@@ -111,6 +113,8 @@
   };
 
   // Boshlang'ich o'zbekcha matnlar sahifaning o'zidan olinadi.
+  const devLine = document.querySelector('[data-i18n="footer.dev"]');
+  devLine.innerHTML = devLine.innerHTML.replace('2026', YEAR);
   const original = {};
   const targets = [];
   document.querySelectorAll('[data-i18n], [data-i18n-attr]').forEach((el) => {
