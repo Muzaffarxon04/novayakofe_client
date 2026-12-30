@@ -17,7 +17,6 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-.i18n-wait body { visibility: hidden; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #fff; color: var(--bean); font: 400 18px/1.55 Onest, system-ui, sans-serif; }
 h1, h2, h3, p, dl, dd, ol, figure, blockquote { margin: 0; padding: 0; }
@@ -55,11 +54,11 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
 .lang.is-open .lang__btn::after { margin-top: 4px; transform: rotate(-135deg); }
 .lang__list { position: absolute; top: calc(100% + 12px); right: 0; z-index: 6; width: 236px; margin: 0; padding: 8px; border-radius: 26px; background: #fff; box-shadow: 0 18px 44px rgb(50 23 14 / .32); list-style: none; visibility: hidden; opacity: 0; transform: translateY(-10px) scale(.9); transform-origin: calc(100% - 40px) 0; transition: transform .3s cubic-bezier(.2, .9, .3, 1.35), opacity .18s, visibility .18s; }
 .lang.is-open .lang__list { visibility: visible; opacity: 1; transform: none; transition-duration: .3s, .18s, 0s; }
-.lang__list button { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; border-radius: 19px; padding: 7px 14px 7px 7px; background: none; color: var(--bean); font: 600 17px/1.2 Onest, sans-serif; text-align: left; cursor: pointer; }
-.lang__list button:hover, .lang__list button:focus-visible { background: var(--coconut); }
-.lang__list button:focus-visible { outline-offset: -3px; }
+.lang__list a { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; border-radius: 19px; padding: 7px 14px 7px 7px; background: none; color: var(--bean); font: 600 17px/1.2 Onest, sans-serif; text-align: left; text-decoration: none; }
+.lang__list a:hover, .lang__list a:focus-visible { background: var(--coconut); }
+.lang__list a:focus-visible { outline-offset: -3px; }
 .lang__code { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--coconut); font-size: 14px; font-weight: 700; }
-.lang__list button:hover .lang__code { background: #fff; }
+.lang__list a:hover .lang__code { background: #fff; }
 .lang__list [aria-current] .lang__code { background: var(--orange) !important; }
 .lang__mark { width: 15px; height: 21px; margin-left: auto; overflow: visible; opacity: 0; transform: rotate(-120deg) scale(.3); transition: transform .4s, opacity .2s; }
 .lang__list [aria-current] .lang__mark { opacity: 1; transform: rotate(25deg); }

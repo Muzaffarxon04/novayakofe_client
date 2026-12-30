@@ -5,36 +5,34 @@
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Meta Title -->
-
-<title data-i18n="title">Новая Я - Ozdiruvchi Kofe</title>
-
-<!-- Meta Description -->
- 
-<meta name="description" content="Ozdiruvchi Kofe bilan oson va tabiiy vazn yo'qotish! O'zbekistonda eng yaxshi sifatli qahva mahsulotlari. Energiya va sog'lom turmush tarzi uchun ideal tanlov. Hozir buyurtma qiling!">
-
-<!-- Meta Keywords -->
+  <title data-i18n="title">Ozdiruvchi kofe «Новая Я» — Vetnam qahvasi, O‘zbekiston</title>
+<meta name="description" content="«Новая Я» — ozish uchun Vetnam qahvasi. Sun’iy qo‘shimchalarsiz. O‘zbekiston bo‘ylab yetkazib beramiz, to‘lov naqd, karta yoki onlayn. Buyurtma: +998 50 885 44 04" data-i18n-attr="content:meta.description">
 <meta name="keywords" content="ozdiruvchi kofe, оздирувчи кофе, Новая Я, vazn yo'qotish qahvasi, kofe, novaya ya, novaya kofe, coffe, ozdiruvchi, ozdiruvchi qahva, sog'lom qahva, tabiiy qahva, diet qahva, O'zbekiston qahvasi, energiya qahvasi, ozish uchun qahva, organik qahva, qahva buyurtma qilish">
 <meta name="google-site-verification" content="yfPV7wydV9tKXJ8ccM8Q4Cq04b9uITQFNagV_YLAZhg" />
 <!-- Open Graph Meta Tags for Social Sharing -->
-<meta property="og:title" content="Новая Я - Tabiiy Ozdiruvchi Vazn Yo'qotish Qahvasi">
-<meta property="og:description" content="Ozdiruvchi Kofe bilan ozish jarayonini boshlang! O'zbekiston bo'ylab yetkazib berish. Energiya va sog'lom turmush tarzi uchun mazali qahva.">
-<meta property="og:image" content="https://ozdiruvchikofe.uz/img/og.jpg">
+<meta property="og:site_name" content="Новая Я">
+<meta property="og:title" content="Ozdiruvchi kofe «Новая Я» — Vetnam qahvasi, O‘zbekiston" data-i18n-attr="content:title">
+<meta property="og:description" content="«Новая Я» — ozish uchun Vetnam qahvasi. Sun’iy qo‘shimchalarsiz. O‘zbekiston bo‘ylab yetkazib beramiz, to‘lov naqd, karta yoki onlayn. Buyurtma: +998 50 885 44 04" data-i18n-attr="content:meta.description">
+<meta property="og:image" content="https://ozdiruvchikofe.uz/img/og.jpg" data-i18n-attr="content:meta.image">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="«Новая Я» qahvasining to‘q sariq qadog‘i va «Ozish uchun ilk qadam Новая Я dan boshlanadi» yozuvi">
+<meta property="og:image:alt" content="«Новая Я» qahvasining to‘q sariq qadog‘i" data-i18n-attr="content:pack.alt">
 <meta name="twitter:card" content="summary_large_image">
 
-<meta property="og:url" content="https://ozdiruvchikofe.uz">
+<meta property="og:url" content="https://ozdiruvchikofe.uz/">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="uz_UZ">
-
-
+<meta property="og:locale" content="uz_UZ" data-i18n-attr="content:meta.locale">
 
 <!-- Additional SEO Tags -->
-<link rel="canonical" href="https://ozdiruvchikofe.uz">
-<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ozdiruvchikofe.uz/">
+<link rel="alternate" hreflang="uz" href="https://ozdiruvchikofe.uz/">
+<link rel="alternate" hreflang="uz-Cyrl" href="https://ozdiruvchikofe.uz/uz-cyrl/">
+<link rel="alternate" hreflang="ru" href="https://ozdiruvchikofe.uz/ru/">
+<link rel="alternate" hreflang="en" href="https://ozdiruvchikofe.uz/en/">
+<link rel="alternate" hreflang="kk" href="https://ozdiruvchikofe.uz/kk/">
+<link rel="alternate" hreflang="x-default" href="https://ozdiruvchikofe.uz/">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Ozdiruvchi Kofe">
 <meta name="geo.region" content="UZ">
 
@@ -49,13 +47,38 @@
   <link rel="preload" href="fonts/vollkorn-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/redesign.css" />
   <script>
-    // Boshqa til tanlangan bo'lsa, tarjima qo'yilguncha o'zbekcha matn ko'rinib ketmasin.
+    // Oldin boshqa til tanlangan bo'lsa, o'sha tildagi sahifa ochiladi.
     try {
-      if ((localStorage.getItem('lang') || 'uz') !== 'uz') {
-        document.documentElement.classList.add('i18n-wait');
-        setTimeout(() => document.documentElement.classList.remove('i18n-wait'), 2000);
-      }
+      const lang = localStorage.getItem('lang');
+      if (['uz-Cyrl', 'ru', 'en', 'kk'].includes(lang)) location.replace(`${lang.toLowerCase()}/${location.search}${location.hash}`);
     } catch {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://ozdiruvchikofe.uz/#org",
+        "name": "Новая Я",
+        "alternateName": ["Novaya Ya", "Ozdiruvchi kofe", "ozdiruvchikofe.uz"],
+        "url": "https://ozdiruvchikofe.uz/",
+        "logo": "https://ozdiruvchikofe.uz/web-app-manifest-512x512.png",
+        "telephone": "+998508854404",
+        "areaServed": { "@type": "Country", "name": "Uzbekistan" },
+        "sameAs": ["https://t.me/novayakoffe", "https://www.instagram.com/ozdiruvchi_kofe", "https://www.youtube.com/@ozdiruvchi_kofe"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://ozdiruvchikofe.uz/#website",
+        "name": "Новая Я",
+        "alternateName": ["Novaya Ya", "Ozdiruvchi kofe"],
+        "url": "https://ozdiruvchikofe.uz/",
+        "inLanguage": ["uz", "uz-Cyrl", "ru", "en", "kk"],
+        "publisher": { "@id": "https://ozdiruvchikofe.uz/#org" }
+      }
+    ]
+  }
   </script>
 </head>
 
@@ -94,11 +117,11 @@
       <div class="lang" id="lang">
         <button type="button" class="lang__btn" aria-expanded="false" aria-controls="langList" aria-label="Til" data-i18n-attr="aria-label:lang"><span id="langCode">UZ</span></button>
         <ul class="lang__list" id="langList">
-          <li><button type="button" data-lang="uz" lang="uz"><span class="lang__code" aria-hidden="true">UZ</span>O‘zbekcha<svg class="lang__mark" viewBox="0 0 80 110" aria-hidden="true"><use href="#bean" /></svg></button></li>
-          <li><button type="button" data-lang="uz-Cyrl" lang="uz-Cyrl"><span class="lang__code" aria-hidden="true">ЎЗ</span>Ўзбекча<svg class="lang__mark" viewBox="0 0 80 110" aria-hidden="true"><use href="#bean" /></svg></button></li>
-          <li><button type="button" data-lang="ru" lang="ru"><span class="lang__code" aria-hidden="true">RU</span>Русский<svg class="lang__mark" viewBox="0 0 80 110" aria-hidden="true"><use href="#bean" /></svg></button></li>
-          <li><button type="button" data-lang="en" lang="en"><span class="lang__code" aria-hidden="true">EN</span>English<svg class="lang__mark" viewBox="0 0 80 110" aria-hidden="true"><use href="#bean" /></svg></button></li>
-          <li><button type="button" data-lang="kk" lang="kk"><span class="lang__code" aria-hidden="true">KZ</span>Қазақша<svg class="lang__mark" viewBox="0 0 80 110" aria-hidden="true"><use href="#bean" /></svg></button></li>
+          <li><a href="./" hreflang="uz" data-lang="uz" lang="uz"><span class="lang__code" aria-hidden="true">UZ</span>O‘zbekcha<svg class="lang__mark" viewBox="0 0 80 110" aria-hidden="true"><use href="#bean" /></svg></a></li>
+          <li><a href="uz-cyrl/" hreflang="uz-Cyrl" data-lang="uz-Cyrl" lang="uz-Cyrl"><span class="lang__code" aria-hidden="true">ЎЗ</span>Ўзбекча<svg class="lang__mark" viewBox="0 0 80 110" aria-hidden="true"><use href="#bean" /></svg></a></li>
+          <li><a href="ru/" hreflang="ru" data-lang="ru" lang="ru"><span class="lang__code" aria-hidden="true">RU</span>Русский<svg class="lang__mark" viewBox="0 0 80 110" aria-hidden="true"><use href="#bean" /></svg></a></li>
+          <li><a href="en/" hreflang="en" data-lang="en" lang="en"><span class="lang__code" aria-hidden="true">EN</span>English<svg class="lang__mark" viewBox="0 0 80 110" aria-hidden="true"><use href="#bean" /></svg></a></li>
+          <li><a href="kk/" hreflang="kk" data-lang="kk" lang="kk"><span class="lang__code" aria-hidden="true">KZ</span>Қазақша<svg class="lang__mark" viewBox="0 0 80 110" aria-hidden="true"><use href="#bean" /></svg></a></li>
         </ul>
       </div>
       <button class="burger" type="button" aria-expanded="false" aria-controls="nav" data-i18n="nav.menu">Menyu</button>

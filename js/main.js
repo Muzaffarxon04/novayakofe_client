@@ -21,7 +21,6 @@ function updateFloatCta() {
   floatCta.setAttribute('aria-label', formVisible ? `${t('call')}: +998 50 885 44 04` : t('order'));
 }
 
-addEventListener('langchange', updateFloatCta);
 updateFloatCta();
 new IntersectionObserver(([entry]) => {
   formVisible = entry.isIntersecting;
