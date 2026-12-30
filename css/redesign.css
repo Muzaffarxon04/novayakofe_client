@@ -206,15 +206,24 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
 #toast { position: fixed; left: 50%; bottom: 112px; z-index: 30; width: max-content; max-width: calc(100% - 32px); padding: 16px 24px; border-radius: 14px; background: #fff; color: var(--bean); font-weight: 600; box-shadow: 0 0 0 3px var(--bean); transform: translateX(-50%); visibility: hidden; opacity: 0; transition: opacity .2s; }
 #toast.show { visibility: visible; opacity: 1; }
 
-@media (max-width: 1100px) {
+/* Tik ekran: qadoq sarlavha va matn orasidagi bo'sh joyga moslashadi */
+@media (max-width: 1100px) and (min-height: 521px) {
+  .scene { --title: clamp(34px, 11vw, 60px); --above: calc(6svh + var(--title) * 2 + 16px); --below: 212px; --room: calc(100svh - var(--above) - var(--below)); }
   .scene__step { display: block; width: calc(100% - 40px); text-align: center; }
-  .scene__step h2 { padding-top: 7vh; font-size: clamp(40px, 12vw, 60px); }
-  .scene__step p { position: absolute; left: 0; right: 0; bottom: 96px; max-width: 20em; margin-inline: auto; font-size: 18px; }
-  .scene__pack { height: 50vh; }
+  .scene__step h2 { padding-top: 6svh; font-size: var(--title); }
+  .scene__step p { position: absolute; left: 0; right: 0; bottom: 108px; max-width: 20em; margin-inline: auto; font-size: clamp(16px, 4.6vw, 18px); line-height: 1.45; text-wrap: balance; }
+  .scene__pack { top: calc(var(--above) + var(--room) / 2); height: min(var(--room) * .86, 56svh, 100vw); }
+}
+
+/* Yonboshlatilgan telefon */
+@media (max-height: 520px) {
+  .scene__step h2 { font-size: 28px; }
+  .scene__step p { font-size: 16px; }
 }
 
 @media (max-width: 860px) {
   body { font-size: 17px; }
+  h2 { font-size: clamp(29px, 9.2vw, 44px); }
   .wrap { width: calc(100% - 40px); }
   .sent { inset: -16px -8px; }
   .reviews__list { gap: 80px; margin-top: 96px; }
