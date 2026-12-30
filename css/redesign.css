@@ -28,7 +28,7 @@ section { scroll-margin-top: 24px; }
 .skip:focus { left: 16px; top: 16px; z-index: 20; background: #fff; padding: 8px 16px; }
 
 h1, h2 { font-family: var(--display); font-weight: 900; line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
-h1 { font-size: clamp(44px, 5.7vw, 84px); }
+h1 { font-size: clamp(46px, 6.2vw, 92px); }
 h2 { font-size: clamp(36px, 4.6vw, 64px); }
 h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
 
@@ -50,6 +50,7 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
 .hero__body { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 24px; min-height: min(calc(100svh - 84px), 860px); padding-block: 0 110px; }
 .hero__text { position: relative; z-index: 2; }
 .hero__text h1 span { display: block; }
+.hero__text h1 b { color: #fff; font-weight: inherit; }
 .hero__text p { max-width: 26em; margin: 28px 0 36px; font-size: 21px; font-weight: 400; }
 .hero__text strong { font-weight: 700; }
 .hero__text .btn { padding: 22px 44px; font-size: 20px; }
@@ -71,7 +72,6 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
   .hero__text h1 span:nth-child(2) { animation-delay: .08s; }
   .hero__text h1 span:nth-child(3) { animation-delay: .16s; }
   .hero__text h1 span:nth-child(4) { animation-delay: .24s; }
-  .hero__text h1 span:nth-child(5) { animation-delay: .32s; }
   .pack { animation: drop 1s .25s cubic-bezier(.2, .9, .3, 1.2) backwards; }
   .ya__level { animation: pour 2.4s .5s cubic-bezier(.3, .1, .2, 1) backwards; }
   .ya__wave { animation: slosh 5s linear infinite; }
