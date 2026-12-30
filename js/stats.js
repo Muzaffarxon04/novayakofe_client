@@ -1,5 +1,5 @@
 // Ariza va tashriflar soni shu manzilga yuboriladi (apps-script/Code.gs, Web app).
-const API_URL = '';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxqfn6wUhsSkgzJZja8B2puykUwPAFNJ5RCF42YNs8rzABMPmwuKdQWJ-F-PuYGXOoDwA/exec';
 
 // Shaxsiy ma'lumot yuborilmaydi: faqat til, qurilma turi, qaysi saytdan kelgani, yangi yoki qaytib kelgani.
 function sendStat(data) {
