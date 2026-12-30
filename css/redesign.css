@@ -28,7 +28,7 @@ section { scroll-margin-top: 24px; }
 .skip:focus { left: 16px; top: 16px; z-index: 20; background: #fff; padding: 8px 16px; }
 
 h1, h2 { font-family: var(--display); font-weight: 900; line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
-h1 { font-size: clamp(46px, 6.2vw, 92px); }
+h1 { font-size: clamp(40px, 5vw, 72px); }
 h2 { font-size: clamp(36px, 4.6vw, 64px); }
 h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
 
